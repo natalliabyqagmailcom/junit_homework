@@ -1,6 +1,7 @@
 package guru.qa;
 
 import guru.qa.data.Product;
+import org.junit.jupiter.api.AfterAll;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.params.ParameterizedTest;
 import org.junit.jupiter.params.provider.CsvSource;
@@ -50,6 +51,11 @@ public class IkeaTests {
         webdriver().shouldHave(urlContaining(product.getQuery()));
         $$("[data-testid='plp-product-card']")
                 .shouldBe(sizeGreaterThan(0));
+    }
+
+    @AfterAll
+    static void tearDown() {
+        closeWebDriver();
     }
 
 
